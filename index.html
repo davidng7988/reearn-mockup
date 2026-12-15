@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReEarn — Customer Loyalty &amp; Admin Console Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Demo Switcher Bar -->
+  <header class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="brand-group">
+        <div class="brand-logo">R</div>
+        <div>
+          <span class="brand-name">ReEarn</span>
+          <span class="brand-tag">Interactive Mockup</span>
+        </div>
+      </div>
+
+      <div class="view-switcher" role="tablist" aria-label="Switch View">
+        <button class="switch-btn active" data-view="customer" onclick="switchView('customer')">
+          Customer Portal (Shopify Sub-Page)
+        </button>
+        <button class="switch-btn" data-view="admin" onclick="switchView('admin')">
+          Admin Console
+        </button>
+      </div>
+
+      <div class="status-pill" title="Hosted on Cloudflare Serverless Infrastructure">
+        <span class="dot-online"></span>
+        <span>Cloudflare Serverless • 99.99% Uptime</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CUSTOMER PORTAL VIEW ==================== -->
+  <main id="customer-view" class="view-container active">
+    <!-- Simulated Shopify Store Header -->
+    <div class="shopify-chrome">
+      <div class="shopify-nav">
+        <span class="shopify-store-name">YOUR BRAND STORE</span>
+        <nav class="shopify-links">
+          <a href="#" onclick="return false;">Shop All</a>
+          <a href="#" onclick="return false;">Best Sellers</a>
+          <a href="#" onclick="return false;">New Arrivals</a>
+          <a href="#" class="active-link" onclick="return false;">Rewards</a>
+        </nav>
+        <div class="shopify-user-chip">
+          <span class="badge-2fa" title="Two-Factor Authentication Enabled">2FA Verified</span>
+          <span id="customer-email-display">sarah.johnson@example.com</span>
+          <button class="btn-link" onclick="open2FAModal()">Demo 2FA</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Hero Points Banner -->
+      <section class="hero-card">
+        <div class="hero-left">
+          <div class="tier-pill">Gold Member • Email Key Verified</div>
+          <h1>Welcome back, Sarah!</h1>
+          <p class="hero-sub">
+            Earn <strong>10 points per $1</strong> across all connected online stores. Redeem anytime for cash vouchers or free gifts.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-white" onclick="switchCustomerTab('rewards')">Browse Rewards</button>
+            <button class="btn btn-ghost-white" onclick="switchCustomerTab('orders')">View Synced Orders</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="points-box">
+            <span class="points-label">Available Points</span>
+            <span class="points-value" id="cust-available-pts">2,450</span>
+            <span class="points-note">Pending: <strong id="cust-pending-pts">300 pts</strong> (unlocks in 7 days)</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Next Goal: Free Mystery Gift Box (3,000 pts)</span>
+              <span id="cust-progress-pct">82%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="cust-progress-fill" style="width: 82%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Sub-Tabs -->
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-ctab="rewards" onclick="switchCustomerTab('rewards')">Rewards &amp; Vouchers</button>
+        <button class="sub-tab" data-ctab="orders" onclick="switchCustomerTab('orders')">Order History</button>
+        <button class="sub-tab" data-ctab="redemptions" onclick="switchCustomerTab('redemptions')">My Redemptions</button>
+      </div>
+
+      <!-- Tab 1: Rewards Catalog -->
+      <section id="ctab-rewards" class="ctab-panel active">
+        <div class="section-head">
+          <h2>Redeem Your Points</h2>
+          <p>Choose from cash vouchers, store discounts, or free items.</p>
+        </div>
+        <div class="rewards-grid" id="customer-rewards-grid"></div>
+      </section>
+
+      <!-- Tab 2: Synced Order History -->
+      <section id="ctab-orders" class="ctab-panel">
+        <div class="section-head">
+          <h2>Synced Order History</h2>
+          <p>Automatically synced using your email address (<code>sarah.johnson@example.com</code>).</p>
+        </div>
+        <div class="card table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Channel</th>
+                <th>Date</th>
+                <th>Order Total</th>
+                <th>Points</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="customer-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: My Redemptions -->
+      <section id="ctab-redemptions" class="ctab-panel">
+        <div class="section-head">
+          <h2>My Vouchers &amp; Gift Redemptions</h2>
+          <p>Track your claimed vouchers and shipped items.</p>
+        </div>
+        <div class="card table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Reward</th>
+                <th>Points Used</th>
+                <th>Code / Tracking</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="customer-redemptions-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN CONSOLE VIEW ==================== -->
+  <main id="admin-view" class="view-container">
+    <div class="admin-layout">
+      <!-- Admin Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="sidebar-section-label">Management</div>
+        <button class="admin-nav-btn active" data-atab="overview" onclick="switchAdminTab('overview')">Overview &amp; Growth</button>
+        <button class="admin-nav-btn" data-atab="customers" onclick="switchAdminTab('customers')">Customers &amp; Orders</button>
+        <button class="admin-nav-btn" data-atab="catalog" onclick="switchAdminTab('catalog')">Vouchers &amp; Gifts</button>
+        <button class="admin-nav-btn" data-atab="fulfillment" onclick="switchAdminTab('fulfillment')">
+          Redemption Queue <span class="count-badge" id="pending-count-badge">1</span>
+        </button>
+        <button class="admin-nav-btn" data-atab="settings" onclick="switchAdminTab('settings')">Rules &amp; Security</button>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">Shopify Integration</div>
+          <p>Embedded as <code>/pages/rewards</code> in your Shopify store.</p>
+          <span class="status-tag status-green">Connected</span>
+        </div>
+      </aside>
+
+      <!-- Admin Main Content -->
+      <section class="admin-main">
+        <!-- Admin Overview -->
+        <div id="atab-overview" class="atab-panel active">
+          <div class="admin-header">
+            <div>
+              <h2>Loyalty Program Overview</h2>
+              <p>Real-time performance across all connected e-commerce channels.</p>
+            </div>
+            <button class="btn btn-primary" onclick="simulateSync()">Sync Orders Now</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card highlight-kpi">
+              <span class="kpi-label">Repeat Customer Rate</span>
+              <span class="kpi-value">45.2%</span>
+              <span class="kpi-trend positive">Target: 45% Achieved (+14.8%)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Active Members (Email Key)</span>
+              <span class="kpi-value" id="admin-member-count">1,284</span>
+              <span class="kpi-trend positive">+96 this month</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Points Issued</span>
+              <span class="kpi-value">342,500</span>
+              <span class="kpi-trend">Avg 266 pts / member</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Rewards Redeemed</span>
+              <span class="kpi-value" id="admin-redeemed-count">418</span>
+              <span class="kpi-trend">Vouchers &amp; Free Gifts</span>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Repeat Customer Growth Toward 45% Goal</h3>
+                <span class="muted-sm">Last 6 Months</span>
+              </div>
+              <div class="bar-chart">
+                <div class="bar-col"><div class="bar" style="height: 48%"><span>24%</span></div><label>Jul</label></div>
+                <div class="bar-col"><div class="bar" style="height: 58%"><span>29%</span></div><label>Aug</label></div>
+                <div class="bar-col"><div class="bar" style="height: 66%"><span>33%</span></div><label>Sep</label></div>
+                <div class="bar-col"><div class="bar" style="height: 76%"><span>38%</span></div><label>Oct</label></div>
+                <div class="bar-col"><div class="bar" style="height: 84%"><span>42%</span></div><label>Nov</label></div>
+                <div class="bar-col"><div class="bar bar-goal" style="height: 92%"><span>45.2%</span></div><label>Dec</label></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Connected E-Commerce Channels</h3>
+                <span class="status-tag status-green">Auto-Sync Active</span>
+              </div>
+              <div class="channel-list">
+                <div class="channel-item">
+                  <div>
+                    <strong>Shopify Main Store</strong>
+                    <div class="muted-sm">Embedded sub-page + automatic order sync</div>
+                  </div>
+                  <span class="status-tag status-green">Healthy</span>
+                </div>
+                <div class="channel-item">
+                  <div>
+                    <strong>Marketplace Channel A</strong>
+                    <div class="muted-sm">Synced every 15 mins • 412 orders</div>
+                  </div>
+                  <span class="status-tag status-green">Healthy</span>
+                </div>
+                <div class="channel-item">
+                  <div>
+                    <strong>Marketplace Channel B</strong>
+                    <div class="muted-sm">Synced every 15 mins • 289 orders</div>
+                  </div>
+                  <span class="status-tag status-green">Healthy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Customers & Orders -->
+        <div id="atab-customers" class="atab-panel">
+          <div class="admin-header">
+            <div>
+              <h2>Customers &amp; Points Ledger</h2>
+              <p>Each customer is uniquely identified by their email address.</p>
+            </div>
+            <input type="search" id="customer-search" class="search-input" placeholder="Search by email or name..." oninput="renderAdminCustomers()" />
+          </div>
+          <div class="card table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer Email (Unique Key)</th>
+                  <th>Name</th>
+                  <th>Orders</th>
+                  <th>2FA Security</th>
+                  <th>Points Balance</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Vouchers & Gifts -->
+        <div id="atab-catalog" class="atab-panel">
+          <div class="admin-header">
+            <div>
+              <h2>Vouchers &amp; Free Gifts Catalog</h2>
+              <p>Offer cash vouchers, discount codes, or physical free items.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openAddRewardModal()">+ Add Reward</button>
+          </div>
+          <div class="card table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Reward Title</th>
+                  <th>Type</th>
+                  <th>Points Cost</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-catalog-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Redemption Queue -->
+        <div id="atab-fulfillment" class="atab-panel">
+          <div class="admin-header">
+            <div>
+              <h2>Redemption Fulfillment Queue</h2>
+              <p>Approve reward requests and issue voucher codes or shipping tracking.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer Email</th>
+                  <th>Reward</th>
+                  <th>Details / Address</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-fulfillment-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Settings & Security -->
+        <div id="atab-settings" class="atab-panel">
+          <div class="admin-header">
+            <div>
+              <h2>Program Rules, Hosting &amp; Security</h2>
+              <p>Configure earning rates, 2FA protection, and Shopify integration.</p>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+          </div>
+          <div class="two-col-grid">
+            <div class="card form-card">
+              <h3>Point Earning Rules</h3>
+              <label class="field">
+                <span>Points Earned per $1 USD Spent</span>
+                <input type="number" id="setting-pts-per-dollar" value="10" min="1" />
+              </label>
+              <label class="field">
+                <span>Return Window Hold (Days before points unlock)</span>
+                <input type="number" id="setting-hold-days" value="14" min="0" />
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" checked />
+                <span>Automatically deduct points on cancelled or refunded orders</span>
+              </label>
+            </div>
+
+            <div class="card form-card">
+              <h3>Security &amp; Infrastructure</h3>
+              <label class="checkbox-field">
+                <input type="checkbox" checked />
+                <span>Require Email as Unique Customer Key</span>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" checked />
+                <span>Enable Two-Factor Authentication (2FA) for Customer Accounts</span>
+              </label>
+              <div class="infra-box">
+                <strong>Cloudflare Serverless Hosting</strong>
+                <p>Database &amp; backend hosted on Cloudflare for high uptime, fast global access, and automated backups.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Redeem Modal -->
+  <div id="redeem-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="redeem-modal-title">Redeem Reward</h3>
+        <button class="modal-close" onclick="closeModal('redeem-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="redeem-modal-desc"></p>
+        <div id="redeem-shipping-wrap" hidden>
+          <label class="field">
+            <span>US Shipping Address</span>
+            <input type="text" id="redeem-address" value="742 Evergreen Terrace, Austin, TX 78701" />
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('redeem-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmRedeem()">Confirm Redemption</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Demo Modal -->
+  <div id="twofa-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Customer Login &amp; 2FA Verification</h3>
+        <button class="modal-close" onclick="closeModal('twofa-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Email Address (Unique Key)</span>
+          <input type="email" value="sarah.johnson@example.com" readonly />
+        </label>
+        <label class="field">
+          <span>6-Digit 2FA Verification Code</span>
+          <input type="text" id="twofa-code-input" value="482910" maxlength="6" />
+        </label>
+        <p class="muted-sm">Customers verify once via email/2FA to securely access their cross-platform points.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('twofa-modal')">Close</button>
+        <button class="btn btn-primary" onclick="verify2FADemo()">Verify 2FA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adjust Points Modal -->
+  <div id="adjust-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Adjust Customer Points</h3>
+        <button class="modal-close" onclick="closeModal('adjust-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Customer: <strong id="adjust-customer-email"></strong></p>
+        <label class="field">
+          <span>Points Change (use negative to deduct)</span>
+          <input type="number" id="adjust-amount" value="200" />
+        </label>
+        <label class="field">
+          <span>Audit Reason</span>
+          <input type="text" id="adjust-reason" value="Goodwill bonus points" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('adjust-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmAdjustPoints()">Apply Adjustment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Reward Modal -->
+  <div id="add-reward-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Add New Voucher or Free Gift</h3>
+        <button class="modal-close" onclick="closeModal('add-reward-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Reward Title</span>
+          <input type="text" id="new-reward-title" placeholder="e.g., $15 Cash Voucher or Free Tote Bag" />
+        </label>
+        <label class="field">
+          <span>Reward Type</span>
+          <select id="new-reward-type">
+            <option value="Cash Voucher">Cash Voucher</option>
+            <option value="Discount">Discount Code</option>
+            <option value="Free Item">Free Item / Gift</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Points Cost</span>
+          <input type="number" id="new-reward-cost" value="1500" min="50" />
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeModal('add-reward-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmAddReward()">Create Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
