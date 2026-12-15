@@ -389,6 +389,7 @@
         <button class="modal-close" onclick="closeModal('redeem-modal')">&times;</button>
       </div>
       <div class="modal-body">
+        <div id="redeem-modal-media" class="redeem-preview"></div>
         <p id="redeem-modal-desc"></p>
         <div id="redeem-shipping-wrap" hidden>
           <label class="field">
@@ -477,6 +478,10 @@
         <label class="field">
           <span>Points Cost</span>
           <input type="number" id="new-reward-cost" value="1500" min="50" />
+        </label>
+        <label class="field">
+          <span>Picture / Illustration URL (Optional)</span>
+          <input type="url" id="new-reward-image" placeholder="https://example.com/gift.png (leave blank for auto-illustration)" />
         </label>
       </div>
       <div class="modal-foot">

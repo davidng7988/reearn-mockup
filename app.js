@@ -1,3 +1,47 @@
+const ILLUSTRATIONS = {
+  voucher: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="20" width="64" height="40" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+    <circle cx="8" cy="40" r="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+    <circle cx="72" cy="40" r="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+    <circle cx="40" cy="40" r="12" fill="#4F46E5"/>
+    <text x="40" y="45" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" font-family="Inter, sans-serif">$</text>
+  </svg>`,
+  discount: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 18H42L64 40L40 64L18 42V18Z" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="28" cy="28" r="4" fill="#059669"/>
+    <text x="41" y="47" text-anchor="middle" fill="#059669" font-size="16" font-weight="800" font-family="Inter, sans-serif">%</text>
+  </svg>`,
+  tumbler: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="26" y="12" width="28" height="8" rx="3" fill="#0F172A"/>
+    <path d="M27 20H53L49 66C48.8 68.2 47 70 44.8 70H35.2C33 70 31.2 68.2 31 66L27 20Z" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5"/>
+    <rect x="30" y="34" width="20" height="14" rx="4" fill="#4F46E5"/>
+    <path d="M36 41L39 44L45 38" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  giftbox: `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="30" width="52" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+    <rect x="10" y="22" width="60" height="10" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+    <rect x="36" y="22" width="8" height="44" fill="#F59E0B"/>
+    <path d="M40 22C34 12 24 12 24 18C24 22 33 22 40 22Z" fill="#F59E0B"/>
+    <path d="M40 22C46 12 56 12 56 18C56 22 47 22 40 22Z" fill="#F59E0B"/>
+  </svg>`,
+};
+
+function getRewardMediaHtml(reward) {
+  const fallback =
+    reward.illustration && ILLUSTRATIONS[reward.illustration]
+      ? ILLUSTRATIONS[reward.illustration]
+      : reward.type === "Free Item"
+      ? ILLUSTRATIONS.giftbox
+      : reward.type === "Discount"
+      ? ILLUSTRATIONS.discount
+      : ILLUSTRATIONS.voucher;
+
+  if (reward.imageUrl) {
+    return `<img src="${reward.imageUrl}" alt="${reward.title}" onerror="this.parentElement.innerHTML=decodeURIComponent('${encodeURIComponent(fallback)}')" />`;
+  }
+  return fallback;
+}
+
 const state = {
   currentCustomerEmail: "sarah.johnson@example.com",
   pendingPoints: 300,
@@ -9,6 +53,8 @@ const state = {
       id: 1,
       title: "$10 Cash Voucher",
       type: "Cash Voucher",
+      illustration: "voucher",
+      imageUrl: "",
       description: "Instant $10 voucher code usable on your next order.",
       cost: 1000,
       stock: "Unlimited",
@@ -18,6 +64,8 @@ const state = {
       id: 2,
       title: "15% Off Next Order",
       type: "Discount",
+      illustration: "discount",
+      imageUrl: "",
       description: "Save 15% sitewide on your next purchase.",
       cost: 750,
       stock: "Unlimited",
@@ -27,6 +75,8 @@ const state = {
       id: 3,
       title: "Free Signature Tumbler",
       type: "Free Item",
+      illustration: "tumbler",
+      imageUrl: "",
       description: "Insulated stainless steel tumbler shipped free to your door.",
       cost: 1800,
       stock: 42,
@@ -36,6 +86,8 @@ const state = {
       id: 4,
       title: "$25 Store Credit",
       type: "Cash Voucher",
+      illustration: "voucher",
+      imageUrl: "",
       description: "High-value $25 cash voucher for loyal repeat buyers.",
       cost: 2200,
       stock: "Unlimited",
@@ -45,6 +97,8 @@ const state = {
       id: 5,
       title: "Free Mystery Gift Box",
       type: "Free Item",
+      illustration: "giftbox",
+      imageUrl: "",
       description: "Curated bundle of our best-selling items ($45+ value).",
       cost: 3000,
       stock: 15,
@@ -158,6 +212,7 @@ function renderCustomerPortal() {
       return `
         <div class="reward-card">
           <div>
+            <div class="reward-media">${getRewardMediaHtml(r)}</div>
             <span class="reward-type">${r.type}</span>
             <h3>${r.title}</h3>
             <p>${r.description}</p>
@@ -212,6 +267,7 @@ function openRedeemModal(rewardId) {
   if (!reward) return;
   state.selectedRewardId = rewardId;
   document.getElementById("redeem-modal-title").textContent = `Redeem: ${reward.title}`;
+  document.getElementById("redeem-modal-media").innerHTML = getRewardMediaHtml(reward);
   document.getElementById("redeem-modal-desc").textContent = `Use ${reward.cost.toLocaleString()} points to claim "${reward.title}".`;
   document.getElementById("redeem-shipping-wrap").hidden = reward.type !== "Free Item";
   openModal("redeem-modal");
@@ -287,7 +343,12 @@ function renderAdminCatalog() {
     .map(
       (r) => `
       <tr>
-        <td><strong>${r.title}</strong></td>
+        <td>
+          <div class="reward-title-cell">
+            <div class="reward-thumb">${getRewardMediaHtml(r)}</div>
+            <strong>${r.title}</strong>
+          </div>
+        </td>
         <td>${r.type}</td>
         <td>${r.cost.toLocaleString()} pts</td>
         <td>${r.stock}</td>
@@ -309,6 +370,7 @@ function toggleReward(id) {
 
 function openAddRewardModal() {
   document.getElementById("new-reward-title").value = "";
+  document.getElementById("new-reward-image").value = "";
   openModal("add-reward-modal");
 }
 
@@ -316,12 +378,15 @@ function confirmAddReward() {
   const title = document.getElementById("new-reward-title").value.trim();
   const type = document.getElementById("new-reward-type").value;
   const cost = parseInt(document.getElementById("new-reward-cost").value, 10);
+  const imageUrl = document.getElementById("new-reward-image").value.trim();
   if (!title || Number.isNaN(cost) || cost <= 0) return;
 
   state.rewards.push({
     id: Date.now(),
     title,
     type,
+    illustration: type === "Free Item" ? "giftbox" : type === "Discount" ? "discount" : "voucher",
+    imageUrl,
     description: `Custom ${type.toLowerCase()} configured in Admin Console.`,
     cost,
     stock: type === "Free Item" ? 25 : "Unlimited",
