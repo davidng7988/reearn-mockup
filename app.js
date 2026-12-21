@@ -37,7 +37,8 @@ function getRewardMediaHtml(reward) {
       : ILLUSTRATIONS.voucher;
 
   if (reward.imageUrl) {
-    return `<img src="${reward.imageUrl}" alt="${reward.title}" onerror="this.parentElement.innerHTML=decodeURIComponent('${encodeURIComponent(fallback)}')" />`;
+    const cls = reward.imageFit === "contain" ? ` class="reward-contain"` : "";
+    return `<img src="${reward.imageUrl}" alt="${reward.title}"${cls} onerror="this.parentElement.innerHTML=decodeURIComponent('${encodeURIComponent(fallback)}')" />`;
   }
   return fallback;
 }
@@ -65,7 +66,8 @@ const state = {
       title: "15% Off Next Order",
       type: "Discount",
       illustration: "discount",
-      imageUrl: "",
+      imageUrl: "assets/discount-15.jpg",
+      imageFit: "contain",
       description: "Save 15% sitewide on your next purchase.",
       cost: 750,
       stock: "Unlimited",
@@ -98,10 +100,23 @@ const state = {
       title: "Free Mystery Gift Box",
       type: "Free Item",
       illustration: "giftbox",
-      imageUrl: "assets/mystery-gift.jpg",
+      imageUrl: "assets/free-gift.jpg",
+      imageFit: "contain",
       description: "Curated bundle of our best-selling items ($45+ value).",
       cost: 3000,
       stock: 15,
+      active: true,
+    },
+    {
+      id: 6,
+      title: "Free Shipping Voucher",
+      type: "Cash Voucher",
+      illustration: "voucher",
+      imageUrl: "assets/free-shipping.jpg",
+      imageFit: "contain",
+      description: "Complimentary standard shipping on your next order.",
+      cost: 500,
+      stock: "Unlimited",
       active: true,
     },
   ],

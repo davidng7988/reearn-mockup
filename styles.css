@@ -383,6 +383,11 @@ body {
   display: block;
 }
 
+.reward-media img.reward-contain {
+  object-fit: contain;
+  background: #fefbf5;
+}
+
 .reward-media svg {
   width: 78px;
   height: 78px;
@@ -412,6 +417,11 @@ body {
   object-fit: cover;
 }
 
+.reward-thumb img.reward-contain {
+  object-fit: contain;
+  background: #fefbf5;
+}
+
 .reward-thumb svg {
   width: 26px;
   height: 26px;
@@ -433,6 +443,11 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.redeem-preview img.reward-contain {
+  object-fit: contain;
+  background: #fefbf5;
 }
 
 .redeem-preview svg {
