@@ -469,3 +469,77 @@ function renderAll() {
 }
 
 renderAll();
+
+
+// ===== Subtle Holiday Snowfall Canvas Engine =====
+(function initSnowfall() {
+  const canvas = document.getElementById("snowCanvas");
+  const toggleBtn = document.getElementById("holidayFxBtn");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  let holidayFx = true;
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let rafId = null;
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+    const count = Math.min(75, Math.max(28, Math.floor(width / 22)));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.5 + Math.random() * 2.8,
+      speedY: 0.45 + Math.random() * 1.1,
+      drift: (Math.random() - 0.5) * 0.6,
+      alpha: 0.35 + Math.random() * 0.5,
+      tint: Math.random() > 0.75 ? "#66bed7" : "#dce8df",
+    }));
+  }
+
+  function step() {
+    if (!holidayFx) return;
+    ctx.clearRect(0, 0, width, height);
+    for (const f of flakes) {
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.015) * 0.25;
+      if (f.y > height + 6) {
+        f.y = -6;
+        f.x = Math.random() * width;
+      }
+      if (f.x > width + 6) f.x = -6;
+      if (f.x < -6) f.x = width + 6;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = f.tint;
+      ctx.globalAlpha = f.alpha;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    rafId = requestAnimationFrame(step);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  step();
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      holidayFx = !holidayFx;
+      document.body.classList.toggle("holiday-off", !holidayFx);
+      toggleBtn.textContent = holidayFx ? "❄️ Holiday FX: On" : "❄️ Holiday FX: Off";
+      if (holidayFx) {
+        step();
+      } else {
+        cancelAnimationFrame(rafId);
+        ctx.clearRect(0, 0, width, height);
+      }
+      showToast(holidayFx ? "Holiday effects enabled 🎄" : "Holiday effects paused");
+    });
+  }
+})();
