@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <rect width="1000" height="1000" fill="#fefbf5"/>
+  <!-- Notched ticket matching uploaded style -->
+  <path d="
+    M 244 268 L 756 268
+    Q 766 310 812 318
+    L 812 356 A 20 20 0 0 0 812 396
+    L 812 406 A 20 20 0 0 0 812 446
+    L 812 456 A 48 48 0 0 0 812 552
+    L 812 562 A 20 20 0 0 0 812 602
+    L 812 612 A 20 20 0 0 0 812 652
+    L 812 686
+    Q 766 694 756 736
+    L 244 736
+    Q 234 694 188 686
+    L 188 652 A 20 20 0 0 0 188 612
+    L 188 602 A 20 20 0 0 0 188 562
+    L 188 552 A 48 48 0 0 0 188 456
+    L 188 446 A 20 20 0 0 0 188 406
+    L 188 396 A 20 20 0 0 0 188 356
+    L 188 318
+    Q 234 310 244 268 Z"
+    fill="#a8d5ff" stroke="#4a392e" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Big headline -->
+  <text x="500" y="420" text-anchor="middle" font-family="Nunito, 'Rounded Mplus 1c', 'Trebuchet MS', Arial, sans-serif" font-size="112" font-weight="800" fill="#4a392e">$10</text>
+  <text x="500" y="492" text-anchor="middle" font-family="Nunito, 'Rounded Mplus 1c', 'Trebuchet MS', Arial, sans-serif" font-size="52" font-weight="800" letter-spacing="2" fill="#4a392e">CASH VOUCHER</text>
+
+  <!-- Flat coin + bill illustration -->
+  <g transform="translate(500, 608)" stroke="#4a392e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Banknote -->
+    <rect x="-126" y="-44" width="166" height="92" rx="14" fill="#d9f2e6"/>
+    <rect x="-108" y="-26" width="130" height="56" rx="8" fill="#fef6e4" stroke-width="6"/>
+    <circle cx="-43" cy="2" r="18" fill="#9ed8bf" stroke-width="6"/>
+    <circle cx="-90" cy="2" r="6" fill="#4a392e" stroke="none"/>
+    <circle cx="4" cy="2" r="6" fill="#4a392e" stroke="none"/>
+    <!-- Gold coin overlapping -->
+    <circle cx="72" cy="10" r="46" fill="#ffd26a"/>
+    <circle cx="72" cy="10" r="32" fill="#ffe49e" stroke-width="5"/>
+    <text x="72" y="25" text-anchor="middle" font-family="Nunito, 'Trebuchet MS', Arial, sans-serif" font-size="44" font-weight="800" fill="#4a392e" stroke="none">$</text>
+    <!-- Sparkles -->
+    <circle cx="-154" cy="-32" r="8" fill="#fefbf5" stroke-width="6"/>
+    <circle cx="144" cy="-30" r="10" fill="#fefbf5" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <rect width="1000" height="1000" fill="#fefbf5"/>
+  <!-- Notched ticket matching uploaded style -->
+  <path d="
+    M 244 268 L 756 268
+    Q 766 310 812 318
+    L 812 356 A 20 20 0 0 0 812 396
+    L 812 406 A 20 20 0 0 0 812 446
+    L 812 456 A 48 48 0 0 0 812 552
+    L 812 562 A 20 20 0 0 0 812 602
+    L 812 612 A 20 20 0 0 0 812 652
+    L 812 686
+    Q 766 694 756 736
+    L 244 736
+    Q 234 694 188 686
+    L 188 652 A 20 20 0 0 0 188 612
+    L 188 602 A 20 20 0 0 0 188 562
+    L 188 552 A 48 48 0 0 0 188 456
+    L 188 446 A 20 20 0 0 0 188 406
+    L 188 396 A 20 20 0 0 0 188 356
+    L 188 318
+    Q 234 310 244 268 Z"
+    fill="#b7e1c4" stroke="#4a392e" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Water bubbles -->
+  <circle cx="372" cy="402" r="20" fill="#fefbf5" stroke="#4a392e" stroke-width="8"/>
+  <circle cx="348" cy="450" r="11" fill="#fefbf5" stroke="#4a392e" stroke-width="7"/>
+  <circle cx="634" cy="422" r="15" fill="#fefbf5" stroke="#4a392e" stroke-width="8"/>
+
+  <!-- Cute flat insulated tumbler -->
+  <g transform="translate(500, 458)" stroke="#4a392e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Straw / flip spout -->
+    <rect x="-14" y="-128" width="28" height="32" rx="8" fill="#fefbf5"/>
+    <!-- Lid -->
+    <rect x="-66" y="-98" width="132" height="34" rx="14" fill="#639a88"/>
+    <!-- Tumbler body -->
+    <path d="M -58 -64 L 58 -64 L 46 112 Q 45 128 28 128 L -28 128 Q -45 128 -46 112 Z" fill="#fefbf5"/>
+    <!-- Accent grip band -->
+    <path d="M -53 4 L 53 4 L 49 62 L -49 62 Z" fill="#9ed0e6"/>
+    <!-- Little fish / wave emblem -->
+    <path d="M -18 33 Q -2 19 16 33 Q -2 47 -18 33 Z" fill="#fefbf5" stroke-width="6"/>
+    <path d="M 16 33 L 28 24 L 28 42 Z" fill="#fefbf5" stroke-width="6"/>
+    <!-- Cute highlight line -->
+    <line x1="-34" y1="-44" x2="-30" y2="-16" stroke="#9ed0e6" stroke-width="8"/>
+  </g>
+
+  <!-- Label -->
+  <text x="500" y="672" text-anchor="middle" font-family="Nunito, 'Rounded Mplus 1c', 'Trebuchet MS', Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="2" fill="#4a392e">FREE TUMBLER</text>
+</svg>
